@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InnoSpark — User Module</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #818cf8;
+      --secondary: #ec4899;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --dark: #1e293b;
+      --gray: #64748b;
+      --light-gray: #f1f5f9;
+      --white: #ffffff;
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      --gradient-6: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+      --gradient-7: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+      --shadow-xl: 0 20px 25px rgba(0,0,0,0.1);
+      --shadow-2xl: 0 25px 50px rgba(0,0,0,0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+      min-height: 100vh;
+      color: var(--dark);
+      line-height: 1.6;
+      padding-bottom: 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header Styles */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-md);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      background: var(--light-gray);
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+
+    .user-info:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gradient-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--gray);
+    }
+
+    header strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Search Section */
+    .search-section {
+      padding: 40px 0;
+      position: relative;
+    }
+
+    .search-wrapper {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .search-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--dark);
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .search-container {
+      position: relative;
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .search-container:focus-within {
+      box-shadow: var(--shadow-2xl);
+      transform: translateY(-2px);
+    }
+
+    #search {
+      width: 100%;
+      padding: 18px 60px 18px 24px;
+      font-size: 1rem;
+      border: none;
+      outline: none;
+      background: transparent;
+    }
+
+    .search-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--gradient-1);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .search-btn:hover {
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    /* Main Section */
+    main {
+      padding: 20px 0 40px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    #actions-heading {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-subtitle {
+      color: var(--gray);
+      font-size: 1.1rem;
+    }
+
+    /* Action Grid */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .action-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    .action-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-1);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .action-card:nth-child(1)::before { background: var(--gradient-1); }
+    .action-card:nth-child(2)::before { background: var(--gradient-2); }
+    .action-card:nth-child(3)::before { background: var(--gradient-3); }
+    .action-card:nth-child(4)::before {
+      background: var(--gradient-7);
+      box-shadow: 0 0 20px rgba(168, 237, 234, 0.4);
+    }
+    .action-card:nth-child(5)::before { background: var(--gradient-4); }
+    .action-card:nth-child(6)::before { background: var(--gradient-5); }
+    .action-card:nth-child(7)::before { background: var(--gradient-6); }
+
+    .action-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-2xl);
+    }
+
+    .action-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Special emphasis for middle card */
+    .action-card:nth-child(4) {
+      border: 2px solid rgba(168, 237, 234, 0.3);
+      transform: scale(1.03);
+    }
+
+    .action-card:nth-child(4):hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(168, 237, 234, 0.3);
+    }
+
+    .action-button {
+      width: 100%;
+      padding: 24px;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .action-button::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(99, 102, 241, 0.1);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .action-button:hover::after {
+      width: 300px;
+      height: 300px;
+    }
+
+    .action-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: white;
+      position: relative;
+      z-index: 1;
+    }
+
+    .action-card:nth-child(1) .action-icon { background: var(--gradient-1); }
+    .action-card:nth-child(2) .action-icon { background: var(--gradient-2); }
+    .action-card:nth-child(3) .action-icon { background: var(--gradient-3); }
+    .action-card:nth-child(4) .action-icon {
+      background: var(--gradient-7);
+      box-shadow: 0 4px 12px rgba(168, 237, 234, 0.4);
+      width: 56px;
+      height: 56px;
+      font-size: 1.4rem;
+    }
+    .action-card:nth-child(5) .action-icon { background: var(--gradient-4); }
+    .action-card:nth-child(6) .action-icon { background: var(--gradient-5); }
+    .action-card:nth-child(7) .action-icon { background: var(--gradient-6); }
+
+    .action-content {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .action-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .action-card:nth-child(4) .action-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .action-desc {
+      font-size: 0.85rem;
+      color: var(--gray);
+      font-weight: 400;
+    }
+
+    .action-arrow {
+      color: var(--gray);
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .action-card:hover .action-arrow {
+      transform: translateX(4px);
+      color: var(--primary);
+    }
+
+    .action-card:nth-child(4):hover .action-arrow {
+      color: #06b6d4;
+      transform: translateX(6px);
+    }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: space-around;
+      list-style: none;
+      padding: 8px 0;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      padding: 12px;
+      cursor: pointer;
+      color: var(--gray);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 40px;
+      height: 3px;
+      background: var(--gradient-1);
+      border-radius: 3px;
+      transition: transform 0.3s ease;
+    }
+
+    nav button.active::before,
+    nav button:hover::before {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    nav button.active,
+    nav button:hover {
+      color: var(--primary);
+    }
+
+    nav button i {
+      font-size: 1.4rem;
+      transition: all 0.3s ease;
+    }
+
+    nav button.active i,
+    nav button:hover i {
+      transform: scale(1.1);
+    }
+
+    nav button span {
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* Notification Badge */
+    .notification-badge {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: var(--danger);
+      color: white;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    /* Footer */
+    footer {
+      padding: 30px 0;
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header .container {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      #actions-heading {
+        font-size: 1.5rem;
+      }
+
+      .action-card:nth-child(4) {
+        transform: scale(1);
+      }
+
+      .action-card:nth-child(4):hover {
+        transform: translateY(-8px) scale(1.02);
+      }
+    }
+
+    /* Loading Animation */
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+
+    .shimmer {
+      animation: shimmer 2s infinite;
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 1000px 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / App title -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <h1>INNOSPARK</h1>
+      </div>
+      <div class="user-info">
+        <div class="user-avatar">U</div>
+        <p>Hi, <strong>username</strong></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Search bar -->
+    <section class="search-section" aria-label="Search">
+      <div class="search-wrapper">
+        <label class="search-label" for="search">What would you like to explore today?</label>
+        <div class="search-container">
+          <input id="search" name="search" type="search" placeholder="Search for ideas, investors, or opportunities...">
+          <button class="search-btn" type="button">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main action grid (7 items) -->
+    <main>
+      <section aria-labelledby="actions-heading">
+        <div class="section-header">
+          <h2 id="actions-heading">Quick Actions</h2>
+          <p class="section-subtitle">Choose your next step in innovation journey</p>
+        </div>
+
+        <div class="action-grid">
+          <div class="action-card">
+            <a href="/user_post_startup_ideas" class="action-button">
+              <div class="action-icon">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <div class="action-content">
+                <div class="action-title">Post startup idea</div>
+                <div class="action-desc">Share your innovative concept</div>
+              </div>
+              <div class="action-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+
+          <div class="action-card">
+            <a href="/user_chat_with_investors" class="action-button">
+              <div class="action-icon">
+                <i class="fas fa-comments"></i>
+              </div>
+              <div class="action-content">
+                <div class="action-title">Chat with investor</div>
+                <div class="action-desc">Connect with potential backers</div>
+              </div>
+              <div class="action-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+
+          <div class="action-card">
+            <a href="/user_view_proposal" class="action-button">
+              <div class="action-icon">
+                <i class="fas fa-file-alt"></i>
+              </div>
+              <div class="action-content">
+                <div class="action-title">View proposal</div>
+                <div class="action-desc">Review business proposals</div>
+              </div>
+              <div class="action-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+
+          <!-- Middle Position - View Approved Investors -->
+          <div class="action-card">
+            <a href="/user_view_approved_investors" class="action-button">
+              <div class="action-icon">
+                <i class="fas fa-user-check"></i>
+              </div>
+              <div class="action-content">
+                <div class="action-title">View approved investors</div>
+                <div class="action-desc">Connect with verified investment partners</div>
+              </div>
+              <div class="action-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+
+          <div class="action-card">
+            <a href="/user_view_startup_journey" class="action-button">
+              <div class="action-icon">
+                <i class="fas fa-route"></i>
+              </div>
+              <div class="action-content">
+                <div class="action-title">Startup journeys</div>
+                <div class="action-desc">Learn from success stories</div>
+              </div>
+              <div class="action-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+
+          <div class="action-card">
+            <a href="/user_submit_feedback" class="action-button">
+              <div class="action-icon">
+                <i class="fas fa-comment-dots"></i>
+              </div>
+              <div class="action-content">
+                <div class="action-title">Submit feedback</div>
+                <div class="action-desc">Help us improve</div>
+              </div>
+              <div class="action-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+
+          <div class="action-card">
+            <a href="/user_send_complaints" class="action-button">
+              <div class="action-icon">
+                <i class="fas fa-exclamation-circle"></i>
+              </div>
+              <div class="action-content">
+                <div class="action-title">Send complaint</div>
+                <div class="action-desc">Report issues or concerns</div>
+              </div>
+              <div class="action-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom navigation -->
+  <nav aria-label="Bottom navigation">
+    <ul>
+      <li>
+        <button type="button" class="active">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </button>
+      </li>
+      <li>
+        <button type="button">
+          <i class="fas fa-search"></i>
+          <span>Search</span>
+        </button>
+      </li>
+      <li>
+        <button type="button">
+          <i class="fas fa-bell"></i>
+          <span>Alerts</span>
+          <div class="notification-badge">3</div>
+        </button>
+      </li>
+      <li>
+        <button type="button">
+          <i class="fas fa-user"></i>
+          <span>Profile</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <small>© 2024 InnoSpark — Empowering Innovation</small>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation active state
+    document.querySelectorAll('nav button').forEach(button => {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('search');
+    const searchBtn = document.querySelector('.search-btn');
+
+    searchBtn.addEventListener('click', function() {
+      if (searchInput.value.trim()) {
+        // Redirect to search results page
+        window.location.href = `/search?q=${encodeURIComponent(searchInput.value)}`;
+      }
+    });
+
+    searchInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && this.value.trim()) {
+        // Redirect to search results page
+        window.location.href = `/search?q=${encodeURIComponent(this.value)}`;
+      }
+    });
+
+    // Action card interactions - now with proper link handling
+    document.querySelectorAll('.action-button').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const title = this.querySelector('.action-title').textContent;
+        console.log('Navigating to:', this.href);
+
+        // You can add custom logic here before navigation
+        // For example: analytics tracking, confirmation dialogs, etc.
+
+        // The link will navigate normally due to href attribute
+        // If you want to prevent default and handle manually:
+        // e.preventDefault();
+        // window.location.href = this.href;
+      });
+    });
+
+    // Add ripple effect to action links
+    function createRipple(event) {
+      const link = event.currentTarget;
+      const ripple = document.createElement('span');
+      const rect = link.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = event.clientX - rect.left - size / 2;
+      const y = event.clientY - rect.top - size / 2;
+
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      ripple.classList.add('ripple');
+
+      link.appendChild(ripple);
+
+      setTimeout(() => {
+        ripple.remove();
+      }, 600);
+    }
+
+    // Add ripple styles
+    const style = document.createElement('style');
+    style.textContent = `
+      .action-button {
+        position: relative;
+        overflow: hidden;
+      }
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        transform: scale(0);
+        animation: ripple-animation 0.6s ease-out;
+        pointer-events: none;
+      }
+      @keyframes ripple-animation {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Apply ripple effect to action links
+    document.querySelectorAll('.action-button').forEach(link => {
+      link.addEventListener('click', createRipple);
+    });
+  </script>
+</body>
+</html>

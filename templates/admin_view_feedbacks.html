@@ -1,0 +1,358 @@
+{% include 'admin_header.html' %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Feedback</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f7fa;
+        }
+
+        .hero img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2c3e50;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            border-radius: 2px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .message-content {
+            max-width: 400px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .message-content:hover {
+            white-space: normal;
+            overflow: visible;
+        }
+
+        .date-time {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .rating i {
+            color: #ffc107;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+
+        .feedback-type {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .type-suggestion {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .type-complaint {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .type-compliment {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .type-question {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 600px;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section id="hero" class="hero section light-background">
+        <img src="../static/admin/assets/img/hero-bg.jpg" alt="">
+        <div class="container" data-aos="zoom-out">
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <h2>VIEW FEEDBACK</h2>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Message</th>
+                                    <th>Date & Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div>John Smith</div>
+                                        <div class="rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="feedback-type type-compliment">Compliment</div>
+                                        <div class="message-content" title="I'm extremely satisfied with the investment platform. The user interface is intuitive and the returns have been consistent. Keep up the great work!">
+                                            I'm extremely satisfied with the investment platform. The user interface is intuitive and the returns have been consistent. Keep up the great work!
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>15-06-2023</div>
+                                            <div>10:30 AM</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div>Sarah Johnson</div>
+                                        <div class="rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="feedback-type type-suggestion">Suggestion</div>
+                                        <div class="message-content" title="It would be great if you could add more educational resources about investment strategies for beginners. The current content is good but more detailed guides would be helpful.">
+                                            It would be great if you could add more educational resources about investment strategies for beginners. The current content is good but more detailed guides would be helpful.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>16-06-2023</div>
+                                            <div>02:45 PM</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div>Michael Brown</div>
+                                        <div class="rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="feedback-type type-complaint">Complaint</div>
+                                        <div class="message-content" title="The mobile app crashes frequently when I try to view my portfolio. I've tried reinstalling but the issue persists. Please fix this as it's affecting my ability to monitor investments.">
+                                            The mobile app crashes frequently when I try to view my portfolio. I've tried reinstalling but the issue persists. Please fix this as it's affecting my ability to monitor investments.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>17-06-2023</div>
+                                            <div>09:15 AM</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div>Emily Davis</div>
+                                        <div class="rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="feedback-type type-question">Question</div>
+                                        <div class="message-content" title="I'm interested in learning more about your new green energy investment options. Could you provide more information about the projected returns and risk factors?">
+                                            I'm interested in learning more about your new green energy investment options. Could you provide more information about the projected returns and risk factors?
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>18-06-2023</div>
+                                            <div>04:20 PM</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div>Robert Wilson</div>
+                                        <div class="rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="feedback-type type-suggestion">Suggestion</div>
+                                        <div class="message-content" title="The dashboard is good but it would be helpful to have more customizable widgets. I'd like to arrange the information according to my preferences.">
+                                            The dashboard is good but it would be helpful to have more customizable widgets. I'd like to arrange the information according to my preferences.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>19-06-2023</div>
+                                            <div>11:10 AM</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+{% include 'admin_footer.html' %}

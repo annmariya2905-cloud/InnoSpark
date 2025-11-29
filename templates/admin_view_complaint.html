@@ -1,0 +1,344 @@
+{%include 'admin_header.html'%}
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>View Complaints</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f7fa;
+        }
+
+        .hero img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2c3e50;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            border-radius: 2px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .message-content {
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .message-content:hover {
+            white-space: normal;
+            overflow: visible;
+        }
+
+        .date-time {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .reply-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        .reply-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-replied {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 600px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section id="hero" class="hero section light-background">
+        <img src="../static/admin/assets/img/hero-bg.jpg" alt="">
+        <div class="container" data-aos="zoom-out">
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <h2>VIEW COMPLAINTS</h2>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Message</th>
+                                    <th>Date & Time</th>
+                                    <th>Status</th>
+                                    <th>Reply</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Smith</td>
+                                    <td>
+                                        <div class="message-content" title="I'm having trouble with my account login. It keeps showing invalid credentials even though I'm sure my password is correct.">
+                                            I'm having trouble with my account login. It keeps showing invalid credentials even though I'm sure my password is correct.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>15-06-2023</div>
+                                            <div>10:30 AM</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-pending">Pending</span>
+                                    </td>
+                                    <td>
+                                        <button class="reply-btn" onclick="replyToComplaint(1)">
+                                            <i class="fas fa-reply"></i> Reply
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Johnson</td>
+                                    <td>
+                                        <div class="message-content" title="I haven't received my investment confirmation email yet. It's been over 24 hours since I made the investment.">
+                                            I haven't received my investment confirmation email yet. It's been over 24 hours since I made the investment.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>16-06-2023</div>
+                                            <div>02:45 PM</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-replied">Replied</span>
+                                    </td>
+                                    <td>
+                                        <button class="reply-btn" onclick="replyToComplaint(2)">
+                                            <i class="fas fa-reply"></i> Reply
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Michael Brown</td>
+                                    <td>
+                                        <div class="message-content" title="The mobile app keeps crashing whenever I try to view my portfolio. I've tried reinstalling but the issue persists.">
+                                            The mobile app keeps crashing whenever I try to view my portfolio. I've tried reinstalling but the issue persists.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>17-06-2023</div>
+                                            <div>09:15 AM</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-pending">Pending</span>
+                                    </td>
+                                    <td>
+                                        <button class="reply-btn" onclick="replyToComplaint(3)">
+                                            <i class="fas fa-reply"></i> Reply
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Emily Davis</td>
+                                    <td>
+                                        <div class="message-content" title="I'm unable to withdraw funds from my account. The system shows an error message saying 'Service temporarily unavailable'.">
+                                            I'm unable to withdraw funds from my account. The system shows an error message saying 'Service temporarily unavailable'.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>18-06-2023</div>
+                                            <div>04:20 PM</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-replied">Replied</span>
+                                    </td>
+                                    <td>
+                                        <button class="reply-btn" onclick="replyToComplaint(4)">
+                                            <i class="fas fa-reply"></i> Reply
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function replyToComplaint(id) {
+            // In a real application, this would open a modal or redirect to a reply page
+            const message = prompt("Enter your reply to the complaint:");
+            if (message) {
+                alert(`Reply sent to complaint #${id}: "${message}"`);
+
+                // Update the status badge
+                const rows = document.querySelectorAll('tbody tr');
+                rows.forEach(row => {
+                    if (row.cells[4].querySelector('button').getAttribute('onclick').includes(id)) {
+                        const statusCell = row.cells[3];
+                        statusCell.innerHTML = '<span class="status-badge status-replied">Replied</span>';
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+
+{%include 'admin_footer.html' %}

@@ -1,0 +1,199 @@
+{% include 'investor_header.html' %}
+
+<head>
+    <meta charset="UTF-8">
+    <title>HOME</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a237e; /* Stable dark blue background */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        h1:after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+        }
+
+        .nav-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1000px;
+            width: 100%;
+            gap: 25px;
+        }
+
+        .nav-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            width: 300px;
+            cursor: pointer; /* Added cursor pointer to indicate clickable */
+        }
+
+        .nav-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .nav-card:hover i {
+            transform: scale(1.2);
+        }
+
+        .nav-card a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            pointer-events: none; /* Prevent link from being clickable separately */
+        }
+
+        .nav-card:hover a {
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Center the last two cards */
+        .nav-card:nth-child(4),
+        .nav-card:nth-child(5) {
+            margin: 0 auto;
+        }
+
+        .nav-card:nth-child(1) i { color: #4facfe; }
+        .nav-card:nth-child(2) i { color: #00f2fe; }
+        .nav-card:nth-child(3) i { color: #43e97b; }
+        .nav-card:nth-child(4) i { color: #fa709a; }
+        .nav-card:nth-child(5) i { color: #feca57; }
+
+        .nav-card:nth-child(1):hover { background: linear-gradient(135deg, rgba(79, 172, 254, 0.3), rgba(0, 242, 254, 0.3)); }
+        .nav-card:nth-child(2):hover { background: linear-gradient(135deg, rgba(0, 242, 254, 0.3), rgba(67, 233, 123, 0.3)); }
+        .nav-card:nth-child(3):hover { background: linear-gradient(135deg, rgba(67, 233, 123, 0.3), rgba(250, 112, 154, 0.3)); }
+        .nav-card:nth-child(4):hover { background: linear-gradient(135deg, rgba(250, 112, 154, 0.3), rgba(254, 202, 87, 0.3)); }
+        .nav-card:nth-child(5):hover { background: linear-gradient(135deg, rgba(254, 202, 87, 0.3), rgba(79, 172, 254, 0.3)); }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .nav-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-card {
+                width: 100%;
+                max-width: 300px;
+                min-height: 150px;
+                padding: 20px;
+            }
+
+            .nav-card i {
+                font-size: 2.5rem;
+                margin-bottom: 15px;
+            }
+
+            .nav-card a {
+                font-size: 1rem;
+            }
+
+            /* Reset centering for mobile */
+            .nav-card:nth-child(4),
+            .nav-card:nth-child(5) {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>HOME</h1>
+
+    <div class="nav-grid">
+        <div class="nav-card" onclick="navigateTo('{% url 'investor_post_startup_journey' %}')">
+            <i class="fas fa-rocket"></i>
+            <a href="{% url 'investor_post_startup_journey' %}">POST STARTUP JOURNEYS</a>
+        </div>
+
+        <div class="nav-card" onclick="navigateTo('{% url 'investor_view_startup_ideas'%}')">
+            <i class="fas fa-lightbulb"></i>
+            <a href="{% url 'investor_view_startup_ideas'%}">VIEW STARTUP IDEAS</a>
+        </div>
+
+        <div class="nav-card" onclick="navigateTo('{% url 'investor_view_approved_request' %}')">
+            <i class="fas fa-check-circle"></i>
+            <a href="{% url 'investor_view_approved_request' %}">VIEW APPROVED REQUEST</a>
+        </div>
+
+        <div class="nav-card" onclick="navigateTo('{% url 'investor_chat_with_user' %}')">
+            <i class="fas fa-comments"></i>
+            <a href="{% url 'investor_chat_with_user' %}">CHAT WITH USER</a>
+        </div>
+
+        <div class="nav-card" onclick="navigateTo('{% url 'investor_send_complaints' %}')">
+            <i class="fas fa-exclamation-triangle"></i>
+            <a href="{% url 'investor_send_complaints' %}">SEND COMPLAINTS</a>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(url) {
+            window.location.href = url;
+        }
+    </script>
+</body>
+</html>

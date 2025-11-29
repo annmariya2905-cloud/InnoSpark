@@ -1,0 +1,4 @@
+db.sqlite3
+innospark\myapp\migrations
+__init__.py
+.idea

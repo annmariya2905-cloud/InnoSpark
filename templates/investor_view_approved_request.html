@@ -1,0 +1,313 @@
+{% include 'investor_header.html' %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approved Requests</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a237e; /* Stable dark blue background */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        h1:after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        h2 i {
+            margin-right: 15px;
+            color: #43e97b;
+            font-size: 32px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #43e97b, #00f2fe);
+            border-radius: 2px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 16px 14px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        td {
+            padding: 16px 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .status-viewed {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background-color: rgba(67, 233, 123, 0.2);
+            color: #43e97b;
+            font-weight: 500;
+            font-size: 14px;
+            border: 1px solid rgba(67, 233, 123, 0.3);
+        }
+
+        .file-name {
+            color: #4facfe;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .file-name:hover {
+            color: #00f2fe;
+            text-decoration: underline;
+        }
+
+        .file-name i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .pay-button {
+            background: linear-gradient(135deg, #fa709a, #feca57);
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pay-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(250, 112, 154, 0.4);
+        }
+
+        .pay-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 6px rgba(250, 112, 154, 0.4);
+        }
+
+        .pay-button i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            th, td {
+                padding: 12px 10px;
+                font-size: 14px;
+            }
+
+            .pay-button {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .table-wrapper {
+                border-radius: 0;
+                margin: 0 -20px;
+                width: calc(100% + 40px);
+            }
+
+            th, td {
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Approved Requests</h1>
+
+    <div class="container">
+        <h2><i class="fas fa-check-circle"></i>Approved Requests</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>File</th>
+                        <th>View Status</th>
+                        <th>Payment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>123</td>
+                        <td>Sample Title</td>
+                        <td>Sample description</td>
+                        <td><a href="#" class="file-name"><i class="fas fa-paperclip"></i>file.pdf</a></td>
+                        <td><span class="status-viewed">Viewed</span></td>
+                        <td><button class="pay-button"><i class="fas fa-credit-card"></i>Pay</button></td>
+                    </tr>
+                    <tr>
+                        <td>456</td>
+                        <td>Startup Idea</td>
+                        <td>Description of the startup idea</td>
+                        <td><a href="#" class="file-name"><i class="fas fa-paperclip"></i>proposal.docx</a></td>
+                        <td><span class="status-viewed">Viewed</span></td>
+                        <td><button class="pay-button"><i class="fas fa-credit-card"></i>Pay</button></td>
+                    </tr>
+                    <tr>
+                        <td>789</td>
+                        <td>Business Plan</td>
+                        <td>Detailed business plan document</td>
+                        <td><a href="#" class="file-name"><i class="fas fa-paperclip"></i>business_plan.pdf</a></td>
+                        <td><span class="status-viewed">Viewed</span></td>
+                        <td><button class="pay-button"><i class="fas fa-credit-card"></i>Pay</button></td>
+                    </tr>
+                    <!-- Add more rows as needed -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Add click event to pay buttons
+        document.querySelectorAll('.pay-button').forEach(button => {
+            button.addEventListener('click', function() {
+                // In a real application, this would open a payment modal or redirect to a payment page
+                alert('Payment functionality would be implemented here');
+            });
+        });
+    </script>
+</body>
+</html>

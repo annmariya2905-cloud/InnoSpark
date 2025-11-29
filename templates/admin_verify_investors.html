@@ -1,0 +1,332 @@
+{% include 'admin_header.html'%}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERIFY INVESTORS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff; /* Changed to white */
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2c3e50;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            border-radius: 2px;
+        }
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-top: 2rem;
+            width: 100%;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+        }
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+        tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .img-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+        }
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-approve {
+            background: linear-gradient(45deg, #56ab2f, #a8e063);
+            color: white;
+        }
+        .btn-approve:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(86, 171, 47, 0.3);
+        }
+        .btn-reject {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+        }
+        .btn-reject:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.3);
+        }
+        .date-time {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        @media (max-width: 768px) {
+            .table-container {
+                overflow-x: auto;
+            }
+            table {
+                min-width: 800px;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>VERIFY INVESTORS</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>SI no</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>DOB</th>
+                        <th>Place</th>
+                        <th>Photo</th>
+                        <th>Proof</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>01</td>
+                        <td>Tom</td>
+                        <td>tom@gmail.com</td>
+                        <td>03-09-2005</td>
+                        <td>Thrissur</td>
+                        <td>
+                            <div class="img-container">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="img-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Aadhaar_card.svg/1200px-Aadhaar_card.svg.png" alt="Proof">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="date-time">
+                                <div>15-06-2023</div>
+                                <div>10:30 AM</div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-pending">Pending</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-approve" onclick="approveInvestor(1)">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="btn btn-reject" onclick="rejectInvestor(1)">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>02</td>
+                        <td>Sarah Johnson</td>
+                        <td>sarah@example.com</td>
+                        <td>12-05-1990</td>
+                        <td>Mumbai</td>
+                        <td>
+                            <div class="img-container">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="img-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Aadhaar_card.svg/1200px-Aadhaar_card.svg.png" alt="Proof">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="date-time">
+                                <div>16-06-2023</div>
+                                <div>02:45 PM</div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-approved">Approved</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-approve" onclick="approveInvestor(2)">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="btn btn-reject" onclick="rejectInvestor(2)">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>03</td>
+                        <td>Rajesh Kumar</td>
+                        <td>rajesh@example.com</td>
+                        <td>25-11-1985</td>
+                        <td>Bangalore</td>
+                        <td>
+                            <div class="img-container">
+                                <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Profile">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="img-container">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Aadhaar_card.svg/1200px-Aadhaar_card.svg.png" alt="Proof">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="date-time">
+                                <div>17-06-2023</div>
+                                <div>09:15 AM</div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-rejected">Rejected</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-approve" onclick="approveInvestor(3)">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="btn btn-reject" onclick="rejectInvestor(3)">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        function approveInvestor(id) {
+            // In a real application, this would make an API call to approve the investor
+            alert(`Investor with ID ${id} has been approved!`);
+            // Update the status badge
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                if (row.cells[0].textContent === `0${id}`) {
+                    const statusCell = row.cells[9];
+                    statusCell.innerHTML = '<span class="status-badge status-approved">Approved</span>';
+                }
+            });
+        }
+        function rejectInvestor(id) {
+            // In a real application, this would make an API call to reject the investor
+            alert(`Investor with ID ${id} has been rejected!`);
+            // Update the status badge
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                if (row.cells[0].textContent === `0${id}`) {
+                    const statusCell = row.cells[9];
+                    statusCell.innerHTML = '<span class="status-badge status-rejected">Rejected</span>';
+                }
+            });
+        }
+    </script>
+</body>
+
+{% include 'admin_footer.html' %}

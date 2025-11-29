@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approved Investors</title>
+    <style>
+        /* --- General Styles & Theme Variables --- */
+        :root {
+            --primary-color: #007BFF;
+            --primary-hover: #0056b3;
+            --success-color: #28a745; /* Green for Paid */
+            --warning-color: #ffc107; /* Yellow/Orange for Not Paid */
+            --light-bg: #eef2f7;
+            --white: #ffffff;
+            --dark-text: #343a40;
+            --muted-text: #6c757d;
+            --border-color: #dee2e6;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        /* --- Body and Layout --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 20px;
+            color: var(--dark-text);
+        }
+
+        .content-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* --- Typography --- */
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        /* --- Table Container --- */
+        .table-container {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden; /* Ensures the border-radius clips the table corners */
+            transition: box-shadow 0.3s ease;
+        }
+
+        .table-container:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* --- Table Styles --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+
+        thead th {
+            background-color: #f8f9fa;
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--muted-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        tbody td {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* --- Column Specific Styles --- */
+        /* Aligns the 'Amount' column to the right */
+        tbody tr td:nth-child(3) {
+            text-align: right;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        /* --- Payment Status Button Styles --- */
+        .btn-status {
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px; /* Pill shape */
+            font-size: 14px;
+            font-weight: 600;
+            cursor: default; /* Indicates it's not clickable */
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-status.paid {
+            background-color: var(--success-color);
+            color: var(--white);
+        }
+
+        .btn-status.not-paid {
+            background-color: var(--warning-color);
+            color: #212529; /* Dark text for better contrast on yellow */
+        }
+
+        /* Subtle hover effect to show they are interactive elements */
+        .btn-status:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-status.paid:hover {
+            background-color: #218838; /* Darker green */
+        }
+
+        .btn-status.not-paid:hover {
+            background-color: #e0a800; /* Darker yellow */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="content-wrapper">
+        <h2>View Approved Investors</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Investor Name</th>
+                        <th>Proposal</th>
+                        <th>Amount</th>
+                        <th>Payment Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Alice Johnson</td>
+                        <td>Series A funding for AI-driven logistics platform.</td>
+                        <td>$100,000</td>
+                        <td><button class="btn-status paid">Paid</button></td>
+                    </tr>
+                    <tr>
+                        <td>Global Ventures Inc.</td>
+                        <td>Strategic partnership for Southeast Asia market entry.</td>
+                        <td>$250,000</td>
+                        <td><button class="btn-status not-paid">Not Paid</button></td>
+                    </tr>
+                    <tr>
+                        <td>Maria Garcia</td>
+                        <td>Investment for scaling e-commerce operations.</td>
+                        <td>$75,500</td>
+                        <td><button class="btn-status paid">Paid</button></td>
+                    </tr>
+                    <tr>
+                        <td>Capital Growth Fund</td>
+                        <td>Acquisition proposal for technology integration.</td>
+                        <td>$500,000</td>
+                        <td><button class="btn-status not-paid">Not Paid</button></td>
+                    </tr>
+                    <tr>
+                        <td>Bob Chen</td>
+                        <td>Seed funding for a new personal finance app.</td>
+                        <td>$25,000</td>
+                        <td><button class="btn-status paid">Paid</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

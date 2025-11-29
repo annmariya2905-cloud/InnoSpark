@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat With Investor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6cf7;
+            --primary-dark: #3a5bd9;
+            --secondary-color: #f1f5ff;
+            --text-color: #333;
+            --light-text: #6c757d;
+            --border-color: #e1e4e8;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.1);
+            --investor-bg: #f8f9fa;
+            --user-bg: #4a6cf7;
+            --user-text: white;
+            --success-color: #28a745;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f7ff;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .chat-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .chat-container:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .chat-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .investor-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .investor-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .investor-status {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .investor-name {
+            font-weight: 600;
+        }
+
+        .status-indicator {
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success-color);
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .chat-box {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+            background-color: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            max-width: 70%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.investor {
+            align-self: flex-start;
+        }
+
+        .message.user {
+            align-self: flex-end;
+        }
+
+        .message-content {
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            position: relative;
+        }
+
+        .message.investor .message-content {
+            background-color: var(--investor-bg);
+            color: var(--text-color);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user .message-content {
+            background-color: var(--user-bg);
+            color: var(--user-text);
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-info {
+            display: flex;
+            align-items: center;
+            font-size: 0.75rem;
+            margin-top: 5px;
+            color: var(--light-text);
+        }
+
+        .message.user .message-info {
+            justify-content: flex-end;
+        }
+
+        .message-time {
+            margin-right: 5px;
+        }
+
+        .read-receipt {
+            color: var(--success-color);
+        }
+
+        .message-input-container {
+            padding: 15px 20px;
+            background-color: white;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .message-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+        }
+
+        .attachment-btn {
+            background: none;
+            border: none;
+            color: var(--light-text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .attachment-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .send-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .send-btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .typing-indicator.active {
+            display: flex;
+        }
+
+        .typing-dots {
+            display: flex;
+            align-items: center;
+            background-color: var(--investor-bg);
+            padding: 12px 16px;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--light-text);
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .message {
+                max-width: 85%;
+            }
+
+            .chat-header {
+                padding: 12px 15px;
+            }
+
+            .chat-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .message-input-container {
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        <h2>Chat with Investor</h2>
+        <div class="investor-info">
+            <div class="investor-avatar">JD</div>
+            <div class="investor-status">
+                <div class="investor-name">John Doe</div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>Active now</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message investor">
+            <div class="message-content">
+                Hi there! I've reviewed your startup proposal and I'm quite impressed with your vision. Could you tell me more about your target market?
+            </div>
+            <div class="message-info">
+                <span class="message-time">10:30 AM</span>
+            </div>
+        </div>
+
+        <div class="message user">
+            <div class="message-content">
+                Thank you for your interest! Our target market primarily consists of small to medium-sized businesses looking for affordable automation solutions.
+            </div>
+            <div class="message-info">
+                <span class="message-time">10:32 AM</span>
+                <span class="read-receipt"><i class="fas fa-check-double"></i> Read</span>
+            </div>
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-dots">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="message-input-container">
+        <button class="attachment-btn">
+            <i class="fas fa-paperclip"></i>
+        </button>
+        <input type="text" class="message-input" id="messageInput" placeholder="Type a message">
+        <button class="send-btn" id="sendBtn">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatBox = document.getElementById('chatBox');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        function sendMessage() {
+            const messageText = messageInput.value.trim();
+            if (messageText === '') return;
+
+            // Create user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            userMessage.innerHTML = `
+                <div class="message-content">${messageText}</div>
+                <div class="message-info">
+                    <span class="message-time">${timeString}</span>
+                    <span class="read-receipt"><i class="fas fa-check"></i> Sent</span>
+                </div>
+            `;
+
+            chatBox.insertBefore(userMessage, typingIndicator);
+            messageInput.value = '';
+
+            // Scroll to bottom
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Show typing indicator after a delay
+            setTimeout(() => {
+                typingIndicator.classList.add('active');
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+                // Simulate investor response
+                setTimeout(() => {
+                    typingIndicator.classList.remove('active');
+
+                    const investorMessage = document.createElement('div');
+                    investorMessage.className = 'message investor';
+
+                    const responses = [
+                        "That's interesting. What's your revenue model?",
+                        "How do you plan to scale this business?",
+                        "Have you identified any key partnerships?",
+                        "What makes your solution unique compared to competitors?",
+                        "What's your current traction and user feedback?"
+                    ];
+
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+
+                    investorMessage.innerHTML = `
+                        <div class="message-content">${randomResponse}</div>
+                        <div class="message-info">
+                            <span class="message-time">${timeString}</span>
+                        </div>
+                    `;
+
+                    chatBox.insertBefore(investorMessage, typingIndicator);
+                    chatBox.scrollTop = chatBox.scrollHeight;
+
+                    // Update read receipt
+                    const readReceipt = userMessage.querySelector('.read-receipt');
+                    readReceipt.innerHTML = '<i class="fas fa-check-double"></i> Read';
+                }, 2000);
+            }, 1000);
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

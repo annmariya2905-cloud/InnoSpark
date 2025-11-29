@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Proposals</title>
+    <style>
+        /* --- General Styles & Theme Variables --- */
+        :root {
+            --primary-color: #007BFF;
+            --success-color: #28a745; /* Green for Accept */
+            --danger-color: #dc3545;  /* Red for Reject */
+            --light-bg: #eef2f7;
+            --white: #ffffff;
+            --dark-text: #343a40;
+            --border-color: #ced4da;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        /* --- Body and Layout --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 20px;
+            color: var(--dark-text);
+        }
+
+        .proposal-list-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Typography --- */
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        /* --- Proposal Card --- */
+        .proposal-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative; /* Needed for positioning the decision overlay */
+            overflow: hidden; /* To contain the pseudo-elements */
+        }
+
+        .proposal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* --- Decision States --- */
+        .proposal-card.accepted {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+
+        .proposal-card.rejected {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+
+        .decision-status {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 100px;
+            font-weight: bold;
+            opacity: 0.2;
+            pointer-events: none; /* Allows clicking through the icon */
+            z-index: 1;
+        }
+
+        .decision-status.accepted-icon::before {
+            content: '✓';
+            color: var(--success-color);
+        }
+
+        .decision-status.rejected-icon::before {
+            content: '✗';
+            color: var(--danger-color);
+        }
+
+        .decision-message {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .decision-message.accepted-msg {
+            color: #155724;
+            background-color: #c3e6cb;
+        }
+
+        .decision-message.rejected-msg {
+            color: #721c24;
+            background-color: #f5c6cb;
+        }
+
+
+        /* --- Form Elements --- */
+        .proposal-card label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+            position: relative; /* To appear above the status icon */
+            z-index: 2;
+        }
+
+        .proposal-card input[type="text"],
+        .proposal-card textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative; /* To appear above the status icon */
+            z-index: 2;
+        }
+
+        .proposal-card input[type="text"]:focus,
+        .proposal-card textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+        }
+
+        .proposal-card textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* --- Disabled State --- */
+        .proposal-card input:disabled,
+        .proposal-card textarea:disabled {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* --- Button Layout --- */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            position: relative; /* To appear above the status icon */
+            z-index: 2;
+        }
+
+        /* --- Button Styles --- */
+        .proposal-card button {
+            flex-grow: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .proposal-card button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .proposal-card button:active {
+            transform: translateY(0);
+        }
+
+        .proposal-card button:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-accept {
+            background-color: var(--success-color);
+        }
+
+        .btn-accept:hover:not(:disabled) {
+            background-color: #218838;
+        }
+
+        .btn-reject {
+            background-color: var(--danger-color);
+        }
+
+        .btn-reject:hover:not(:disabled) {
+            background-color: #c82333;
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="proposal-list-container">
+        <h2>View Proposals</h2>
+
+        <!-- Proposal 1 -->
+        <article class="proposal-card" data-proposal-id="1">
+            <div class="decision-status"></div>
+            <label for="investor1">Investor Name:</label>
+            <input type="text" id="investor1" value="Alice Johnson" readonly>
+
+            <label for="proposal1">Proposal Description:</label>
+            <textarea id="proposal1" rows="3" readonly>Funding for Series A round to expand our AI-driven logistics platform and enter new markets.</textarea>
+
+            <div class="button-group">
+                <button class="btn-accept">Accept</button>
+                <button class="btn-reject">Reject</button>
+            </div>
+            <div class="decision-message"></div>
+        </article>
+
+        <!-- Proposal 2 -->
+        <article class="proposal-card" data-proposal-id="2">
+            <div class="decision-status"></div>
+            <label for="investor2">Investor Name:</label>
+            <input type="text" id="investor2" value="Global Ventures Inc." readonly>
+
+            <label for="proposal2">Proposal Description:</label>
+            <textarea id="proposal2" rows="3" readonly>Strategic partnership and investment for market entry into Southeast Asia, leveraging our existing technology.</textarea>
+
+            <div class="button-group">
+                <button class="btn-accept">Accept</button>
+                <button class="btn-reject">Reject</button>
+            </div>
+            <div class="decision-message"></div>
+        </article>
+
+        <!-- Proposal 3 -->
+        <article class="proposal-card" data-proposal-id="3">
+            <div class="decision-status"></div>
+            <label for="investor3">Investor Name:</label>
+            <input type="text" id="investor3" value="Bob Chen" readonly>
+
+            <label for="proposal3">Proposal Description:</label>
+            <textarea id="proposal3" rows="3" readonly>Seed funding for a new mobile application focused on personal finance for young professionals.</textarea>
+
+            <div class="button-group">
+                <button class="btn-accept">Accept</button>
+                <button class="btn-reject">Reject</button>
+            </div>
+            <div class="decision-message"></div>
+        </article>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.proposal-list-container');
+
+            // Use event delegation to handle clicks on any button inside the container
+            container.addEventListener('click', (event) => {
+                // Check if the clicked element is a button
+                if (event.target.tagName === 'BUTTON') {
+                    const button = event.target;
+                    const card = button.closest('.proposal-card');
+
+                    // If a decision has already been made, do nothing
+                    if (card.classList.contains('accepted') || card.classList.contains('rejected')) {
+                        return;
+                    }
+
+                    const statusIcon = card.querySelector('.decision-status');
+                    const messageBox = card.querySelector('.decision-message');
+                    const allInputs = card.querySelectorAll('input, textarea, button');
+
+                    if (button.classList.contains('btn-accept')) {
+                        // --- ACCEPT LOGIC ---
+                        card.classList.add('accepted');
+                        statusIcon.classList.add('accepted-icon');
+                        messageBox.textContent = 'Proposal Accepted';
+                        messageBox.classList.add('accepted-msg');
+                    } else if (button.classList.contains('btn-reject')) {
+                        // --- REJECT LOGIC ---
+                        card.classList.add('rejected');
+                        statusIcon.classList.add('rejected-icon');
+                        messageBox.textContent = 'Proposal Rejected';
+                        messageBox.classList.add('rejected-msg');
+                    }
+
+                    // Disable all interactive elements in the card
+                    allInputs.forEach(element => {
+                        element.disabled = true;
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

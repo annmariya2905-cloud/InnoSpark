@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Form - InnoSpark</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary-color: #ef4444;
+            --primary-dark: #dc2626;
+            --secondary-color: #f8f2f2;
+            --text-color: #334155;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2 i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .form-container {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .form-container:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        input[type="text"],
+        textarea,
+        input[type="datetime-local"],
+        select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        input[type="datetime-local"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .priority-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .priority-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .priority-option input[type="radio"] {
+            width: auto;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-danger:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .divider {
+            border: none;
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: 'or';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #f8fafc;
+            padding: 0 1rem;
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .complaint-display {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .complaint-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--primary-color);
+        }
+
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .complaint-title {
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: var(--text-color);
+        }
+
+        .complaint-date {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .complaint-content {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .complaint-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .field-label {
+            font-weight: 600;
+            color: var(--text-color);
+            margin-right: 0.5rem;
+        }
+
+        .field-value {
+            color: var(--text-light);
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .priority-high {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--primary-color);
+        }
+
+        .priority-medium {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+        }
+
+        .priority-low {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background-color: var(--success-color);
+        }
+
+        .notification.error {
+            background-color: var(--primary-color);
+        }
+
+        @media (max-width: 640px) {
+            .form-container,
+            .complaint-display {
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .complaint-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .priority-group {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-exclamation-circle"></i> Send Complaint</h2>
+
+        <div class="form-container">
+            <form id="complaintForm">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Complaint Category:</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="service">Service Issue</option>
+                        <option value="technical">Technical Problem</option>
+                        <option value="billing">Billing Concern</option>
+                        <option value="account">Account Issue</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Complaint Details:</label>
+                    <textarea id="message" name="message" placeholder="Please describe your issue in detail..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Priority Level:</label>
+                    <div class="priority-group">
+                        <div class="priority-option">
+                            <input type="radio" id="low" name="priority" value="low" checked>
+                            <label for="low">Low</label>
+                        </div>
+                        <div class="priority-option">
+                            <input type="radio" id="medium" name="priority" value="medium">
+                            <label for="medium">Medium</label>
+                        </div>
+                        <div class="priority-option">
+                            <input type="radio" id="high" name="priority" value="high">
+                            <label for="high">High</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="datetime">Date & Time:</label>
+                    <input type="datetime-local" id="datetime" name="datetime" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Submit Complaint
+                </button>
+            </form>
+        </div>
+
+        <hr class="divider">
+
+        <div class="complaint-display">
+            <div class="complaint-header">
+                <div class="complaint-title">Previous Complaint</div>
+                <div class="complaint-date" id="displayDate">June 15, 2023 at 2:30 PM</div>
+            </div>
+
+            <div class="complaint-content">
+                <p><span class="field-label">Username:</span> <span class="field-value" id="displayUsername">john_doe</span></p>
+                <p><span class="field-label">Category:</span> <span class="field-value" id="displayCategory">Technical Problem</span></p>
+                <p><span class="field-label">Priority:</span> <span class="field-value" id="displayPriority">High</span></p>
+                <p><span class="field-label">Details:</span> <span class="field-value" id="displayMessage">The platform has been experiencing frequent downtime during peak hours, which is affecting my ability to connect with investors.</span></p>
+            </div>
+
+            <div class="complaint-actions">
+                <button class="btn btn-success" id="editBtn">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+                <button class="btn btn-danger" id="deleteBtn">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Complaint submitted successfully!</span>
+    </div>
+
+    <script>
+        // Set current date and time as default
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+
+            const formattedDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+            document.getElementById('datetime').value = formattedDateTime;
+        });
+
+        // Form submission
+        document.getElementById('complaintForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const category = document.getElementById('category').value;
+            const message = document.getElementById('message').value;
+            const priority = document.querySelector('input[name="priority"]:checked').value;
+            const datetime = document.getElementById('datetime').value;
+
+            // Update display with form data
+            document.getElementById('displayUsername').textContent = username;
+            document.getElementById('displayCategory').textContent = category.charAt(0).toUpperCase() + category.slice(1);
+            document.getElementById('displayMessage').textContent = message;
+
+            // Update priority with badge
+            const priorityElement = document.getElementById('displayPriority');
+            priorityElement.textContent = priority.charAt(0).toUpperCase() + priority.slice(1);
+            priorityElement.className = 'field-value priority-badge priority-' + priority;
+
+            // Format date for display
+            const date = new Date(datetime);
+            const options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: true
+            };
+            const formattedDate = date.toLocaleDateString('en-US', options);
+            document.getElementById('displayDate').textContent = formattedDate;
+
+            // Show success notification
+            showNotification('Complaint submitted successfully! We will address your issue soon.', 'success');
+
+            // Reset form
+            this.reset();
+
+            // Reset datetime to current
+            const now = new Date();
+            const yearNow = now.getFullYear();
+            const monthNow = String(now.getMonth() + 1).padStart(2, '0');
+            const dayNow = String(now.getDate()).padStart(2, '0');
+            const hoursNow = String(now.getHours()).padStart(2, '0');
+            const minutesNow = String(now.getMinutes()).padStart(2, '0');
+
+            const formattedDateTimeNow = `${yearNow}-${monthNow}-${dayNow}T${hoursNow}:${minutesNow}`;
+            document.getElementById('datetime').value = formattedDateTimeNow;
+        });
+
+        // Edit button functionality
+        document.getElementById('editBtn').addEventListener('click', function() {
+            const username = document.getElementById('displayUsername').textContent;
+            const categoryText = document.getElementById('displayCategory').textContent.toLowerCase();
+            const message = document.getElementById('displayMessage').textContent;
+
+            document.getElementById('username').value = username;
+            document.getElementById('category').value = categoryText;
+            document.getElementById('message').value = message;
+
+            // Scroll to form
+            document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+
+            showNotification('Complaint loaded for editing', 'success');
+        });
+
+        // Delete button functionality
+        document.getElementById('deleteBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to delete this complaint?')) {
+                document.getElementById('displayUsername').textContent = '______';
+                document.getElementById('displayCategory').textContent = '______';
+                document.getElementById('displayMessage').textContent = '______';
+                document.getElementById('displayPriority').textContent = '______';
+                document.getElementById('displayPriority').className = 'field-value';
+                document.getElementById('displayDate').textContent = 'No complaint available';
+
+                showNotification('Complaint deleted successfully', 'success');
+            }
+        });
+
+        // Notification function
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+
+            notificationText.textContent = message;
+            notification.className = 'notification ' + type;
+
+            // Show notification
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

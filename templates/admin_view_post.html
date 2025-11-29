@@ -1,0 +1,410 @@
+{% include 'admin_header.html' %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Posts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f7fa;
+        }
+
+        .hero img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2c3e50;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            border-radius: 2px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .description-content {
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .description-content:hover {
+            white-space: normal;
+            overflow: visible;
+        }
+
+        .date-time {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .file-preview {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(79, 172, 254, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4facfe;
+        }
+
+        .file-icon i {
+            font-size: 1.2rem;
+        }
+
+        .file-name {
+            font-size: 0.9rem;
+            color: #666;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-name:hover {
+            color: #4facfe;
+            cursor: pointer;
+        }
+
+        .post-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .post-category {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .category-tech {
+            background-color: #e3f2fd;
+            color: #0d47a1;
+        }
+
+        .category-business {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .category-finance {
+            background-color: #fff8e1;
+            color: #ff8f00;
+        }
+
+        .category-other {
+            background-color: #f3e5f5;
+            color: #6a1b9a;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 700px;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section id="hero" class="hero section light-background">
+        <img src="../static/admin/assets/img/hero-bg.jpg" alt="">
+        <div class="container" data-aos="zoom-out">
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <h2>VIEW POSTS</h2>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Title</th>
+                                    <th>Description</th>
+                                    <th>File</th>
+                                    <th>Date & Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div>John Smith</div>
+                                    </td>
+                                    <td>
+                                        <div class="post-category category-tech">Technology</div>
+                                        <div class="post-title">Future of AI in Investment</div>
+                                    </td>
+                                    <td>
+                                        <div class="description-content" title="Exploring how artificial intelligence is revolutionizing the investment landscape and what it means for individual investors.">
+                                            Exploring how artificial intelligence is revolutionizing the investment landscape and what it means for individual investors.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="file-preview">
+                                            <div class="file-icon">
+                                                <i class="fas fa-file-pdf"></i>
+                                            </div>
+                                            <div class="file-name" title="AI_Investment_Whitepaper.pdf">AI_Investment_Whitepaper.pdf</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>15-06-2023</div>
+                                            <div>10:30 AM</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div>Sarah Johnson</div>
+                                    </td>
+                                    <td>
+                                        <div class="post-category category-business">Business</div>
+                                        <div class="post-title">Startup Funding Trends</div>
+                                    </td>
+                                    <td>
+                                        <div class="description-content" title="Analysis of current trends in startup funding, including venture capital investments and emerging markets.">
+                                            Analysis of current trends in startup funding, including venture capital investments and emerging markets.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="file-preview">
+                                            <div class="file-icon">
+                                                <i class="fas fa-file-excel"></i>
+                                            </div>
+                                            <div class="file-name" title="Startup_Funding_Data.xlsx">Startup_Funding_Data.xlsx</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>16-06-2023</div>
+                                            <div>02:45 PM</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div>Michael Brown</div>
+                                    </td>
+                                    <td>
+                                        <div class="post-category category-finance">Finance</div>
+                                        <div class="post-title">Cryptocurrency Regulations</div>
+                                    </td>
+                                    <td>
+                                        <div class="description-content" title="An overview of the evolving regulatory landscape for cryptocurrencies and its impact on investors and the market.">
+                                            An overview of the evolving regulatory landscape for cryptocurrencies and its impact on investors and the market.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="file-preview">
+                                            <div class="file-icon">
+                                                <i class="fas fa-file-powerpoint"></i>
+                                            </div>
+                                            <div class="file-name" title="Crypto_Regulations.pptx">Crypto_Regulations.pptx</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>17-06-2023</div>
+                                            <div>09:15 AM</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div>Emily Davis</div>
+                                    </td>
+                                    <td>
+                                        <div class="post-category category-tech">Technology</div>
+                                        <div class="post-title">Blockchain in Supply Chain</div>
+                                    </td>
+                                    <td>
+                                        <div class="description-content" title="How blockchain technology is transforming supply chain management and creating new investment opportunities.">
+                                            How blockchain technology is transforming supply chain management and creating new investment opportunities.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="file-preview">
+                                            <div class="file-icon">
+                                                <i class="fas fa-file-word"></i>
+                                            </div>
+                                            <div class="file-name" title="Blockchain_Supply_Chain.docx">Blockchain_Supply_Chain.docx</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>18-06-2023</div>
+                                            <div>04:20 PM</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div>Robert Wilson</div>
+                                    </td>
+                                    <td>
+                                        <div class="post-category category-other">Other</div>
+                                        <div class="post-title">Sustainable Investing</div>
+                                    </td>
+                                    <td>
+                                        <div class="description-content" title="The rise of ESG (Environmental, Social, and Governance) investing and its impact on portfolio performance.">
+                                            The rise of ESG (Environmental, Social, and Governance) investing and its impact on portfolio performance.
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="file-preview">
+                                            <div class="file-icon">
+                                                <i class="fas fa-file-image"></i>
+                                            </div>
+                                            <div class="file-name" title="ESG_Infographic.png">ESG_Infographic.png</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-time">
+                                            <div>19-06-2023</div>
+                                            <div>11:10 AM</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+{% include 'admin_footer.html' %}

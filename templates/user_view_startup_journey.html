@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Startup Journey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6cf7;
+            --primary-dark: #3a5bd9;
+            --secondary-color: #f8f9fa;
+            --accent-color: #6c5ce7;
+            --success-color: #00b894;
+            --warning-color: #fdcb6e;
+            --danger-color: #d63031;
+            --text-color: #2d3436;
+            --light-text: #636e72;
+            --border-color: #dfe6e9;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .journey-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .journey-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .journey-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .journey-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .journey-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .journey-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .investor-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .investor-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: white;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .investor-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+
+        .investor-details p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .journey-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .journey-body {
+            padding: 25px;
+        }
+
+        .journey-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .milestone-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            background-color: var(--secondary-color);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .journey-content {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+
+        .journey-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .journey-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background-color: var(--secondary-color);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        .journey-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+
+        .timeline-connector {
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            width: 2px;
+            height: 30px;
+            background: linear-gradient(to bottom, var(--primary-color), transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-color);
+            border: 3px solid white;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .add-journey-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-hover);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .add-journey-btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .filter-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            min-width: 150px;
+            transition: border-color 0.3s;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--light-text);
+        }
+
+        @media (max-width: 768px) {
+            .header h2 {
+                font-size: 2rem;
+            }
+
+            .journey-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .journey-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-controls {
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2><i class="fas fa-rocket"></i> Startup Journey</h2>
+        <p>Track the progress and milestones of your startup adventure</p>
+    </div>
+
+    <div class="filter-section">
+        <div class="filter-controls">
+            <select class="filter-select">
+                <option>All Milestones</option>
+                <option>Funding</option>
+                <option>Product Launch</option>
+                <option>Team Growth</option>
+                <option>Achievements</option>
+            </select>
+            <select class="filter-select">
+                <option>All Time</option>
+                <option>Last Week</option>
+                <option>Last Month</option>
+                <option>Last Quarter</option>
+                <option>Last Year</option>
+            </select>
+            <div class="search-box">
+                <input type="text" placeholder="Search journey entries...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="journey-container">
+        <!-- Journey Entry 1 -->
+        <div class="journey-card">
+            <div class="journey-header">
+                <div class="journey-meta">
+                    <div class="investor-info">
+                        <div class="investor-avatar">JD</div>
+                        <div class="investor-details">
+                            <h3>John Doe</h3>
+                            <p>TechVentures Capital</p>
+                        </div>
+                    </div>
+                    <div class="journey-date">
+                        <i class="fas fa-calendar"></i>
+                        <span>November 15, 2023 - 2:30 PM</span>
+                    </div>
+                </div>
+                <div class="timeline-connector"></div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="journey-body">
+                <div class="journey-title">
+                    Series A Funding Round Completed!
+                    <span class="milestone-badge"><i class="fas fa-trophy"></i> Major Milestone</span>
+                </div>
+                <div class="journey-content">
+                    We're thrilled to announce the successful completion of our Series A funding round, raising $5 million from strategic investors. This funding will accelerate our product development, expand our engineering team, and help us enter new markets. The journey has been challenging but incredibly rewarding, and we're grateful for the trust our investors have placed in our vision.
+                </div>
+                <img src="https://picsum.photos/seed/funding/800/400.jpg" alt="Funding Announcement" class="journey-image">
+                <div class="journey-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">$5M</div>
+                        <div class="stat-label">Total Raised</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">New Investors</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">15%</div>
+                        <div class="stat-label">Equity Diluted</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">18</div>
+                        <div class="stat-label">Months to Close</div>
+                    </div>
+                </div>
+                <div class="journey-actions">
+                    <button class="action-btn btn-primary">
+                        <i class="fas fa-share"></i> Share Update
+                    </button>
+                    <button class="action-btn btn-secondary">
+                        <i class="fas fa-download"></i> Download Report
+                    </button>
+                    <button class="action-btn btn-secondary">
+                        <i class="fas fa-edit"></i> Edit Entry
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journey Entry 2 -->
+        <div class="journey-card">
+            <div class="journey-header">
+                <div class="journey-meta">
+                    <div class="investor-info">
+                        <div class="investor-avatar">SM</div>
+                        <div class="investor-details">
+                            <h3>Sarah Miller</h3>
+                            <p>Growth Partners</p>
+                        </div>
+                    </div>
+                    <div class="journey-date">
+                        <i class="fas fa-calendar"></i>
+                        <span>October 28, 2023 - 10:15 AM</span>
+                    </div>
+                </div>
+                <div class="timeline-connector"></div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="journey-body">
+                <div class="journey-title">
+                    Product Launch: Version 2.0 Goes Live!
+                    <span class="milestone-badge"><i class="fas fa-rocket"></i> Product Release</span>
+                </div>
+                <div class="journey-content">
+                    After months of hard work and dedication from our amazing team, we're excited to launch version 2.0 of our platform! This release includes major improvements to user experience, enhanced AI capabilities, and new enterprise features. Early feedback has been overwhelmingly positive, with user engagement up 40% compared to our previous version.
+                </div>
+                <img src="https://picsum.photos/seed/product/800/400.jpg" alt="Product Launch" class="journey-image">
+                <div class="journey-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">2.0</div>
+                        <div class="stat-label">Version</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">40%</div>
+                        <div class="stat-label">Engagement Up</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">25+</div>
+                        <div class="stat-label">New Features</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">Uptime</div>
+                    </div>
+                </div>
+                <div class="journey-actions">
+                    <button class="action-btn btn-primary">
+                        <i class="fas fa-share"></i> Share Update
+                    </button>
+                    <button class="action-btn btn-secondary">
+                        <i class="fas fa-chart-line"></i> View Analytics
+                    </button>
+                    <button class="action-btn btn-secondary">
+                        <i class="fas fa-edit"></i> Edit Entry
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journey Entry 3 -->
+        <div class="journey-card">
+            <div class="journey-header">
+                <div class="journey-meta">
+                    <div class="investor-info">
+                        <div class="investor-avatar">RC</div>
+                        <div class="investor-details">
+                            <h3>Robert Chen</h3>
+                            <p>Innovation Labs</p>
+                        </div>
+                    </div>
+                    <div class="journey-date">
+                        <i class="fas fa-calendar"></i>
+                        <span>September 12, 2023 - 3:45 PM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="journey-body">
+                <div class="journey-title">
+                    Team Expansion: Welcoming 10 New Members!
+                    <span class="milestone-badge"><i class="fas fa-users"></i> Team Growth</span>
+                </div>
+                <div class="journey-content">
+                    Our team is growing! We're excited to welcome 10 talented professionals across engineering, sales, and marketing departments. This expansion brings our total team size to 25 members, positioning us for accelerated growth and better customer support. Each new member brings unique expertise and fresh perspectives to our mission.
+                </div>
+                <img src="https://picsum.photos/seed/team/800/400.jpg" alt="Team Expansion" class="journey-image">
+                <div class="journey-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">25</div>
+                        <div class="stat-label">Total Team Size</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">10</div>
+                        <div class="stat-label">New Hires</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Departments</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">150%</div>
+                        <div class="stat-label">Growth Rate</div>
+                    </div>
+                </div>
+                <div class="journey-actions">
+                    <button class="action-btn btn-primary">
+                        <i class="fas fa-share"></i> Share Update
+                    </button>
+                    <button class="action-btn btn-secondary">
+                        <i class="fas fa-user-plus"></i> View Team
+                    </button>
+                    <button class="action-btn btn-secondary">
+                        <i class="fas fa-edit"></i> Edit Entry
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button class="add-journey-btn">
+    <i class="fas fa-plus"></i>
+</button>
+
+<script>
+    // Add interactivity for the add button
+    document.querySelector('.add-journey-btn').addEventListener('click', function() {
+        alert('Open form to add new journey entry');
+    });
+
+    // Filter functionality
+    document.querySelectorAll('.filter-select').forEach(select => {
+        select.addEventListener('change', function() {
+            // Here you would implement the actual filtering logic
+            console.log('Filter changed to:', this.value);
+        });
+    });
+
+    // Search functionality
+    document.querySelector('.search-box input').addEventListener('input', function(e) {
+        // Here you would implement the actual search logic
+        console.log('Searching for:', e.target.value);
+    });
+
+    // Smooth scroll animation on page load
+    window.addEventListener('load', function() {
+        const cards = document.querySelectorAll('.journey-card');
+        cards.forEach((card, index) => {
+            setTimeout(() => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100);
+            }, index * 100);
+        });
+    });
+</script>
+
+</body>
+</html>
